@@ -1,13 +1,20 @@
 # Abundance Functions - The 50,000' view
-A few general definitions
-* **Gene Set**  any group of unique gene identifiers of the same type (eg, ENSG, ENSMUSG, Human Entrez, chicken Symbol) that associate by experimental outcome, function, cell type
-
-  * **Experimental Gene Signature**  a GeneSet characteristic of an experimental system (eg, derived from statistical analysis of differential expression - treated vs. control)  *ExpGeneSig*
-
-  * **Annotation Gene Signature**  a GeneSet derived from an Annotation Source  *AnnoGeneSig*
-* **Annotation Source**  genomic data curated or systematically processed into a collection of gene sets (eg, KEGG, GO, msigdb, Fantom5). Note that each annotation source requires systematic processing to be compatible with Association Functions.
-* **Background Gene Set**  list of all genes assayed in the Experiment
-* **Association Functions**  set of tools developed at BCore to associate Experimental Gene Signatures with Annotation Sources
+These are a set of common functions support analysis of abundance data sets - array, sequencing, proteomics. Each experiment and data type will require a custom main routine, and an interative analytic process.
+<br>
+**NOTE**:  The data names are not hard coded, so these are meant to be descriptive only. However, we may want to consider a code sweep in which we unify how we refer to different data types to minimized confusion. Try to include name associations in further documentation.
+<br>
+Important Data Types
+* **MetaData**  Data about your data. I tend to implement this as a data.table, with each row representing a single assay. This can include: file name associations, experimental variables (treatment, diagnosis, sex, age, dose, technical replicate #, etc), potential confounding factors (eg, batch effects), grouping variables. 
+  * **ExptID** A unique identifier for each assay. This will be carried through the entire analysis
+  * **Independent Variable(s)** A column for each potential grouping variable.
+* **RawExperimentalData** This data.table should represent ALL of the values that were measured in the assay, whether they were detected or not. This information will be used to generate the background data set for enrichment/pathway analysis using the AssociationFunctions.
+  * **AssayID** This corresponds to the assay specific probe identifier.
+  * **UniqueID** A unique identifier for each row if the AssayID values are not unique
+  * **AssayData** One column of data per assay.
+  * **AssayFlags** May or may not apply - assay specific flags indicating data quality
+* **ExperimentalData** data.table / matrix of filtered data for analysis; subset of RawExperimentalData. At a minimum, contains:
+  * **UniqueID** A unique identifier column (data.table) or row name (matrix) 
+  * **AssayData** One column of data per assay.
 
 # Association Functions - The Extreme Close Up 
 (ECU for the TLA fans!)
