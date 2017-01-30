@@ -16,6 +16,16 @@ Important Data Types
   * **UniqueID** A unique identifier column (data.table) or row name (matrix) 
   * **AssayData** One column of data per assay.
 
+## Additional Required Repositories
+* **IGLTools** tools specific to array processing with IGL collaborations
+* **TCRSeqTools** tools specific to TCRSeq
+* **affyArrayProcessing** not sure how this is separate from IGLTools...
+* **bcorePlotting** useful tools for creating BCore standard format plots
+* **GenomicsFunctions** useful tools for mapping to genomes
+* **AlignmentFunctions** not sure how this is separate from GenomicsFunctions
+* **AssociationFunctions** functions for calculating gene enrichment/pathway associations
+* **UtilityFunctions** tools with no other apparent home....
+
 # Abundance Functions - by category 
 ## Extract, Transform, Load (ETL) Functions
 These functions are very assay specific, but are likely to have elements that are reusable within an assay type, and even across assay types. These are functions that are used to read in data in particular data formats, potentially merge into a single RawExperimentalData table.
