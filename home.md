@@ -16,8 +16,14 @@ Important Data Types
   * **UniqueID** A unique identifier column (data.table) or row name (matrix) 
   * **AssayData** One column of data per assay.
 
-# Association Functions - The Extreme Close Up 
-(ECU for the TLA fans!)
+# Abundance Functions - by category 
+### Extract, Transform, Load (ETL) Functions
+These functions are very assay specific, but are likely to have elements that are reusable within an assay type, and even across assay types. These are functions that are used to read in data in particular data formats, potentially merge into a single RawExperimentalData table.
+
+### [ETL - Array Data](Etl array)<br>
+Currently supported array types... etc.
+
+
 
 ### [gs.pval()](gs.pval)
 Associates an Experimental Gene Signature with Annotation Gene Signatures from a single Annotation Source by hypergeometric test. Returns p-Value and FDR corrected E-value.
