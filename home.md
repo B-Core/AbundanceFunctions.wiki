@@ -44,3 +44,13 @@ May be reasonable to generalize them for summarizing proteomics data...
 <br>
 
 Need to add:  Link to a wiki with function details.
+
+
+<br>
+## Differential Analysis
+Functions used to analyze the data.<br><br>
+
+#### *Currently supported models*
+* **TBD...**
+
+Need to add:  Link to a wiki with function details.
