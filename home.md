@@ -17,16 +17,16 @@ Important Data Types
   * **AssayData** One column of data per assay.
 
 # Abundance Functions - by category 
-### Extract, Transform, Load (ETL) Functions
+## Extract, Transform, Load (ETL) Functions
 These functions are very assay specific, but are likely to have elements that are reusable within an assay type, and even across assay types. These are functions that are used to read in data in particular data formats, potentially merge into a single RawExperimentalData table.
 
-### [ETL - Array Data](Etl array)<br>
+## [ETL - Array Data](Etl array)<br>
 Currently supported array types... etc.
 
 Need to add:  ETL - Proteomics, ETL - Sequencing, others? Finer?
 
 <br>
-### Bias Reduction Methods
+## Bias Reduction Methods
 These functions apply bias reduction to experimental data. Depending on the nature of the assay, bias reduction may be applied to a matrix of all data, or to subsets of data.<br><br>
 #### *Currently supported methods*
 * **background addition**
@@ -37,3 +37,10 @@ These functions apply bias reduction to experimental data. Depending on the natu
 
 Need to add:  Link to a wiki with function details.
 
+<br>
+## Summarize
+Set of functions to summarize array data. I am not familiar with these functions, and haven't documented them at all. <br>
+May be reasonable to generalize them for summarizing proteomics data...
+<br>
+
+Need to add:  Link to a wiki with function details.
