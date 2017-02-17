@@ -167,7 +167,9 @@ creason [1:09 PM]
 
 ariel.balter [2:11 PM] 
 I did, from in BioCoders/ProjectCollaborations:
-```setfacl -m group:AlumkalLab:rx- AlumkalLab
+
+```
+setfacl -m group:AlumkalLab:rx- AlumkalLab
 setfacl -m user:burchard:rwx AlumkalLab
 ```
 
@@ -214,12 +216,16 @@ She says I can use DE_RNA160603
 
 estabroj [10:53 AM] 
 added and commented on this Plain Text snippet: AbundanceExampleWorkflow.Rmd
+
+```
 ---
 title: "JM_RNA151015 Trial RNAseq Analysis"
 author: "Joey Estabrook"
 date: "February 2, 2017"
 output: html_document
 1 Comment Click to expand inline 476 lines
+```
+
 Here is the markdown to the abundance workflow that uses the updated Abundance and Association functions from GitLab.
 
 janice [10:54 AM] 
@@ -231,6 +237,7 @@ No problem :slightly_smiling_face:
 
 creason [11:11 AM] 
 @janice Can you explain this line in the condor.submit script
+
 `arguments=$(Process):patterja:/home/../projs/RSchweitzer_RNA160803RS:todo.txt:no:no`
 
 janice [11:14 AM] 
@@ -238,11 +245,14 @@ That line gets parsed by the  . . .nofastqc_rnaseq_STAR.sh
 
 [11:14]  
 by this sed mushiness:
-```# arguments
+
+```
+# arguments
 var=$1
 eval `echo $var| sed -e 's/^\([^:]\{1,\}\)\:\([^:]\{1,\}\)\:\([^:]\{1,\}\)\:\([^:]\{1,\}\):\([^:]\{1,\}\):\([^:]\{1,\}\)$/n=\1 u=\2 mydir=\3 fil=\4 pr=\5 strand=\6/'`
 myfile="$mydir/$fil" #listfile of samples, one per line
-mynum=`expr $n + 1````
+mynum=`expr $n + 1`
+```
 
 creason [11:15 AM] 
 Yes, I'm modifying that script now to work with zebrafish and in biocoders. I just wanted to ask since I haven't gone through that script extensively yet
@@ -273,8 +283,10 @@ Oh!! I get it
 
 janice [11:20 AM] 
 with these guys
-```myfile="$mydir/$fil" #listfile of samples, one per line
-mynum=`expr $n + 1```
+```
+myfile="$mydir/$fil" #listfile of samples, one per line
+mynum=`expr $n + 1
+```
 (edited)
 
 [11:24]  
@@ -326,7 +338,8 @@ It might be better to merge bams than it is to have multiple fastqs. ask Julja.
 ariel.balter [11:55 AM] 
 hey @janice — if you use `sed -E` then you don’t have to escape all the parens!!!
 
-```sed -e 's/^([^:]{1,})\:([^:]{1,})\:([^:]{1,})\:([^:]{1,}):([^:]{1,}):([^:]{1,})$/n=\1 u=\2 mydir=\3 fil=\4 pr=\5 strand=\6/'`
+```
+sed -e 's/^([^:]{1,})\:([^:]{1,})\:([^:]{1,})\:([^:]{1,}):([^:]{1,}):([^:]{1,})$/n=\1 u=\2 mydir=\3 fil=\4 pr=\5 strand=\6/'`
 ```
 (edited)
 
@@ -397,7 +410,8 @@ Or if I need to create it
 If it's not species-specific, then we should probably put it in a central location (so that I can use it :P)
 
 janice [10:16 AM] 
-```===========================================================================
+```
+===========================================================================
 gene2ensembl                                    recalculated daily
 ---------------------------------------------------------------------------
            This file reports matches between NCBI and Ensembl annotation
@@ -434,7 +448,8 @@ gene2ensembl                                    recalculated daily
 ```
 
 creason [10:18 AM] 
-```7955    Danio rerio Annotation Release 105    GRCz10    87    GRCz10    20161210
+```
+7955    Danio rerio Annotation Release 105    GRCz10    87    GRCz10    20161210
 ```
 Looks like I'm on the list
 
@@ -479,7 +494,8 @@ Ok, I'll look for it
 
 creason [1:55 PM] 
 What is this for?
-```useme.cols: '(C|D)' -- custom regex for processed data to retain and normalize
+```
+useme.cols: '(C|D)' -- custom regex for processed data to retain and normalize
 ```
 
 janice [1:56 PM] 
@@ -496,13 +512,17 @@ Line 50
 
 janice [2:00 PM] 
 so this part
-```readpattern='0336.*Ovation'
+```
+readpattern='0336.*Ovation'
 useme.cols = 'RS'
-label.from.colname='^.*RS_([^R]+).*$'![][]```
+label.from.colname='^.*RS_([^R]+).*$'![][]
+```
 are kind of setting up for the sample groups and labels you will see in
 
 [2:00]  
- ```STAR.data = read_STAR(useme.cols=useme.cols,label.from.colname=label.from.colname,annCol.label=annCol.label,annCol.names=annCol.names,annCol.normBy=NULL,annCol.lmBy=annCol.lmBy,readpattern=readpattern,unstranded.col = list(gene.counts = c(1:4),SJ.counts = c(1:3,7)))```
+ ```
+STAR.data = read_STAR(useme.cols=useme.cols,label.from.colname=label.from.colname,annCol.label=annCol.label,annCol.names=annCol.names,annCol.normBy=NULL,annCol.lmBy=annCol.lmBy,readpattern=readpattern,unstranded.col = list(gene.counts = c(1:4),SJ.counts = c(1:3,7)))
+```
 
 [2:00]  
 your STAR.data object
@@ -530,7 +550,8 @@ And since there were like 4 conditions for this data set (ovation vs truseq, 033
 
 creason [3:29 PM] 
 @estabroj Can you shed some light on this section:
-```# set up to read in STAR alignments
+```
+# set up to read in STAR alignments
 readdir = '/Path/to/JM_RNA151015JM/results'
 readpattern='^RNA1'
 useme.cols = 'RN'
@@ -585,8 +606,10 @@ Maybe I need an example
 
 janice [3:41 PM] 
 I think . . .
-```annCol.names=[1,1,2,2,3,3]
-annCol.lmBy=[A,B,A,B,A,B]```
+```
+annCol.names=[1,1,2,2,3,3]
+annCol.lmBy=[A,B,A,B,A,B]
+```
 ?
 
 [3:41]  
@@ -855,7 +878,8 @@ Right. Same with bwa.
 
 creason [4:03 PM] 
 Sorry for the delayed response. I didn't join anything run over multiple lanes (as mine were separate samples). I did have samples that had multiple files associated with each sample, and those I concatenated. For example, one sample might look like this:
-```RNA111213HM_BIO_1_GATCAG_L001_R1_001.fastq.gz
+```
+RNA111213HM_BIO_1_GATCAG_L001_R1_001.fastq.gz
 RNA111213HM_BIO_1_GATCAG_L001_R1_002.fastq.gz
 RNA111213HM_BIO_1_GATCAG_L001_R1_003.fastq.gz
 ```
