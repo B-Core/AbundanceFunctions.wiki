@@ -1,4 +1,5 @@
-![Abundance](/uploads/686903d93ee98d9508cbf7b7a9d768ac/Abundance.png)![AbundanceFunctions.overview.2017.02.03](/uploads/52217b64c87c87335f56af973cb0cb42/AbundanceFunctions.overview.2017.02.03.tiff)
+![Abundance](/uploads/6756ac261995e94f0c5b594edf715e35/Abundance.png)
+![AbundanceFunctions.overview.2017.02.03](/uploads/52217b64c87c87335f56af973cb0cb42/AbundanceFunctions.overview.2017.02.03.tiff)
 
 # Abundance Functions - The 50,000' view
 These are a set of common functions support analysis of abundance data sets - array, sequencing, proteomics. Each experiment and data type will require a custom main routine, and an interative analytic process.
